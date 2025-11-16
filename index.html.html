@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacker Expense Tracker</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace;}
+    body{
+        background:radial-gradient(circle,#001,#000);
+        color:#00ff9c;
+        display:flex;justify-content:center;align-items:center;
+        min-height:100vh;padding:20px;
+        overflow-x:hidden;
+    }
+    .container{
+        background:rgba(0,255,170,0.06);
+        padding:25px;border-radius:16px;
+        width:100%;max-width:450px;
+        border:1px solid #00ff9c88;
+        box-shadow:0 0 25px #00ff9c55;
+        position:relative;
+        animation:fadeIn 0.7s ease-in-out;
+    }
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    h2{text-align:center;margin-bottom:15px;font-size:1.6rem;text-shadow:0 0 10px #00ff9c;}
+    input,button{
+        width:100%;padding:12px;margin:8px 0;
+        border-radius:6px;border:none;
+        font-size:1rem;outline:none;
+    }
+    input{
+        background:#021; color:#00ff9c;
+        border:1px solid #00ff9c55;
+    }
+    button{
+        background:#00ff9c;color:#001;
+        font-weight:900;cursor:pointer;
+        text-transform:uppercase;
+        transition:0.3s;
+        border:1px solid #00ff9c;
+    }
+    button:hover{
+        background:#001;color:#00ff9c;
+        box-shadow:0 0 15px #00ff9c;
+    }
+    .money-box{
+        background:#001d;
+        padding:10px;text-align:center;
+        border-radius:6px;margin-top:10px;
+        font-weight:bold;border:1px solid #00ff9c55;
+        text-shadow:0 0 10px #00ff9c;
+    }
+    .record{
+        background:#001d;
+        padding:10px;border-radius:6px;
+        display:flex;justify-content:space-between;
+        margin-top:10px;font-size:0.85rem;
+        border:1px solid #00ff9c33;
+        animation:recordAnim 0.4s;
+    }
+    @keyframes recordAnim{
+        from{transform:translateX(30px);opacity:0;}
+        to{transform:translateX(0);opacity:1;}
+    }
+    .matrix{
+        position:absolute;top:0;left:0;width:100%;height:100%;
+        overflow:hidden;z-index:-1;opacity:0.07;
+        font-size:18px;line-height:15px;
+        animation:matrixMove 20s linear infinite;
+        color:#00ff9c;
+        text-align:left;white-space:pre-wrap;
+    }
+    @keyframes matrixMove{
+        0%{transform:translateY(-100%);}100%{transform:translateY(100%);}
+    }
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  .container {
+    width: 95%;
+    padding: 12px;
+  }
+  h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+  #tabs button {
+    padding: 10px;
+    font-size: 14px;
+  }
+  input, button {
+    width: 100% !important;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  table {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="matrix">010101101100101001011010110101001101001010
+010110101001001010101011010010110101010011
+101010110101001101010101001100101010110101</div>
+
+    <h2>Hacker Expense Log</h2>
+    <input type="text" id="reason" placeholder="Reason (Rent / Gas / Etc.)">
+    <input type="date" id="date">
+    <input type="number" id="amount" placeholder="Amount (₹)">
+    <input type="number" id="wallet" placeholder="Wallet Amount (Optional)">
+    <button onclick="addRecord()">Log Entry</button>
+
+    <div class="money-box">Balance: <span id="moneyLeft">0</span> ₹</div>
+    <div id="records"></div>
+</div>
+
+<script>
+let totalLeft=0;
+function addRecord(){
+    let reason=document.getElementById('reason').value.trim();
+    let date=document.getElementById('date').value;
+    let amount=parseFloat(document.getElementById('amount').value);
+    let walletAmt=parseFloat(document.getElementById('wallet').value);
+    if(!isNaN(walletAmt)) totalLeft=walletAmt;
+    if(!reason||!date||isNaN(amount)){
+        alert('Enter all fields correctly!');return;
+    }
+    totalLeft-=amount;
+    document.getElementById('moneyLeft').innerText=totalLeft;
+    let box=document.createElement('div');
+    box.className='record';
+    box.innerHTML=`<span>${reason} - ${date}</span><span>₹ ${amount}</span>`;
+    document.getElementById('records').appendChild(box);
+    document.getElementById('reason').value='';
+    document.getElementById('date').value='';
+    document.getElementById('amount').value='';
+}
+</script>
+
+</body>
+</html>
